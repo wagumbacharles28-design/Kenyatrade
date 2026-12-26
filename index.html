@@ -259,6 +259,78 @@ KenyaTrade is an independent educational and referral platform. We are not a ban
   updateScreen();
 })();
 </script>
+<section id="user-account" style="background:#111;color:white;padding:20px;margin:20px auto;border-radius:12px;max-width:500px;">
+<h2 style="color:#00ff88;">KenyaTrade Account</h2>
 
+<h3>Create Account</h3>
+<input id="regEmail" type="email" placeholder="Email address" style="width:100%;padding:12px;margin:6px 0;">
+<input id="regPassword" type="password" placeholder="Create password" style="width:100%;padding:12px;margin:6px 0;">
+<button onclick="registerUser()" style="background:#00cc66;padding:12px;width:100%;color:white;">Register</button>
+
+<hr>
+
+<h3>Login</h3>
+<input id="userEmail" type="email" placeholder="Email address" style="width:100%;padding:12px;margin:6px 0;">
+<input id="userPassword" type="password" placeholder="Password" style="width:100%;padding:12px;margin:6px 0;">
+<button onclick="loginUser()" style="background:#00cc66;padding:12px;width:100%;color:white;">Login</button>
+
+<p id="accountMessage"></p>
+<button onclick="logoutUser()" style="background:#444;color:white;padding:10px;">Logout</button>
+</section>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const supabase = createClient(
+  'https://ekelqbtotngaqatvxcux.supabase.co',
+  'sb_publishable_f_AC_WOWAXe90frTruQVkg_k9Bu4SlN'
+);
+
+window.registerUser = async function() {
+  const email = document.getElementById('regEmail').value.trim();
+  const password = document.getElementById('regPassword').value;
+  const message = document.getElementById('accountMessage');
+
+  if (!email || password.length < 6) {
+    message.textContent = 'Enter a valid email and password of at least 6 characters.';
+    return;
+  }
+
+  message.textContent = 'Creating account...';
+
+  const { error } = await supabase.auth.signUp({
+    email,
+    password
+  });
+
+  message.textContent = error
+    ? error.message
+    : 'Registration successful! Check your email for confirmation.';
+};
+
+window.loginUser = async function() {
+  const email = document.getElementById('userEmail').value.trim();
+  const password = document.getElementById('userPassword').value;
+  const message = document.getElementById('accountMessage');
+
+  message.textContent = 'Logging in...';
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  message.textContent = error
+    ? error.message
+    : 'Login successful! Welcome to KenyaTrade.';
+};
+
+window.logoutUser = async function() {
+  const { error } = await supabase.auth.signOut();
+
+  document.getElementById('accountMessage').textContent =
+    error ? error.message : 'You have logged out.';
+};
+</script>
 </body>
 </html>
