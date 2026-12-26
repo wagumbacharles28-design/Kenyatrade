@@ -122,5 +122,143 @@ KenyaTrade is an independent educational and referral platform. We are not a ban
     <p>Research financial markets and understand price movements before making decisions.</p>
   </div>
 </section>
+  
+<section id="demo-trading" class="panel">
+  <h2>KenyaTrade Demo Trading</h2>
+  <p>Practice trading with virtual money. No real funds are involved.</p>
+
+  <div class="card">
+    <h3>Demo Account Balance</h3>
+    <h2 id="demoBalance">$10,000.00</h2>
+    <p>Virtual funds only</p>
+  </div>
+
+  <div class="card">
+    <h3>Select Market</h3>
+    <select id="demoPair">
+      <option value="EUR/USD">EUR/USD</option>
+      <option value="GBP/USD">GBP/USD</option>
+      <option value="USD/JPY">USD/JPY</option>
+    </select>
+
+    <h3>Practice Price</h3>
+    <h2 id="demoPrice">1.08500</h2>
+    <p id="demoStatus">Simulated practice price — not live market data.</p>
+
+    <label>Trade Amount ($)</label>
+    <input id="demoAmount" type="number" min="1"
+      max="10000" value="100" />
+
+    <div style="display:flex;gap:10px;margin-top:15px;">
+      <button type="button" onclick="placeDemoTrade('BUY')">
+        BUY
+      </button>
+      <button type="button" onclick="placeDemoTrade('SELL')">
+        SELL
+      </button>
+    </div>
+
+    <p id="demoMessage" aria-live="polite"></p>
+  </div>
+
+  <div class="card">
+    <h3>Demo Trade History</h3>
+    <div id="demoHistory">
+      <p>No practice trades yet.</p>
+    </div>
+  </div>
+
+  <button type="button" onclick="resetDemoAccount()">
+    Reset Demo Account
+  </button>
+</section>
+
+<script>
+(function () {
+  let balance = 10000;
+  let trades = [];
+
+  const prices = {
+    "EUR/USD": 1.08500,
+    "GBP/USD": 1.27000,
+    "USD/JPY": 150.000
+  };
+
+  function updateScreen() {
+    document.getElementById("demoBalance").textContent =
+      "$" + balance.toFixed(2);
+
+    document.getElementById("demoPrice").textContent =
+      prices[document.getElementById("demoPair").value].toFixed(5);
+
+    document.getElementById("demoHistory").innerHTML =
+      trades.length ? trades.map(t =>
+        "<p>" + t.pair + " | " + t.side +
+        " | $" + t.amount.toFixed(2) +
+        " | " + t.result + "</p>"
+      ).join("") : "<p>No practice trades yet.</p>";
+  }
+
+  window.placeDemoTrade = function(side) {
+    const pair = document.getElementById("demoPair").value;
+    const amount = Number(document.getElementById("demoAmount").value);
+    const message = document.getElementById("demoMessage");
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      message.textContent = "Enter a valid amount.";
+      return;
+    }
+
+    if (amount > balance) {
+      message.textContent = "Insufficient demo balance.";
+      return;
+    }
+
+    const movement = (Math.random() - 0.5) * 0.02;
+    const won = Math.random() > 0.5;
+    const change = won ? amount * 0.05 : -amount * 0.05;
+
+    balance += change;
+
+    prices[pair] += movement;
+    if (prices[pair] <= 0) prices[pair] = 0.001;
+
+    trades.unshift({
+      pair: pair,
+      side: side,
+      amount: amount,
+      result: (change >= 0 ? "+" : "") + "$" + change.toFixed(2)
+    });
+
+    message.textContent =
+      "Practice trade completed. Simulated result: " +
+      (change >= 0 ? "+" : "") + "$" + change.toFixed(2);
+
+    updateScreen();
+  };
+
+  window.resetDemoAccount = function() {
+    balance = 10000;
+    trades = [];
+    Object.assign(prices, {
+      "EUR/USD": 1.08500,
+      "GBP/USD": 1.27000,
+      "USD/JPY": 150.000
+    });
+
+    document.getElementById("demoMessage").textContent =
+      "Demo account reset.";
+
+    updateScreen();
+  };
+
+  document.getElementById("demoPair").addEventListener(
+    "change", updateScreen
+  );
+
+  updateScreen();
+})();
+</script>
+
 </body>
 </html>
