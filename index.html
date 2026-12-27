@@ -276,9 +276,51 @@ KenyaTrade is an independent educational and referral platform. We are not a ban
 
 <p id="accountMessage"></p>
 <button onclick="logoutUser()" style="background:#444;color:white;padding:10px;">Logout</button>
-</section>
+</sectionsc
+<!-- KENYATRADE USER DASHBOARD -->
+<section id="user-dashboard"
+style="display:none;background:#111;color:white;padding:20px;margin:20px auto;border-radius:12px;max-width:600px;">
 
-<script type="module">
+  <h2 style="color:#00ff88;">KenyaTrade Dashboard</h2>
+
+  <p>Welcome to KenyaTrade!</p>
+
+  <p>Logged in as:</p>
+  <strong id="dashboardEmail"></strong>
+
+  <hr>
+
+  <h3>My Trading Centre</h3>
+
+  <button onclick="location.href='#demo-trading'">
+    Demo Trading
+  </button>
+
+  <button onclick="location.href='#live-markets'">
+    Live Markets
+  </button>
+
+  <button onclick="location.href='#forex-charts'">
+    Advanced Charts
+  </button>
+
+  <button onclick="location.href='#forex-academy'">
+    Forex Academy
+  </button>
+
+  <button onclick="location.href='#deriv-partner'">
+    Open Deriv Account
+  </button>
+
+  <hr>
+
+  <button onclick="logoutUser()"
+  style="background:#cc3333;color:white;padding:12px;">
+    Logout
+  </button>
+
+</section>
+riptript type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const supabase = createClient(
