@@ -332,5 +332,66 @@ window.logoutUser = async function() {
     error ? error.message : 'You have logged out.';
 };
 </script>
+ 
+<!-- KENYATRADE DEMO TRADING -->
+<section id="demo-trading" class="panel">
+  <h2>KenyaTrade Demo Trading</h2>
+  <p>Practice trading with virtual money.</p>
+
+  <h3>Demo Balance: $10,000</h3>
+  <p id="demoBalance">$10,000.00</p>
+
+  <label>Choose Trading Pair</label>
+  <select id="tradePair">
+    <option>EUR/USD</option>
+    <option>GBP/USD</option>
+    <option>USD/JPY</option>
+  </select>
+
+  <label>Trade Amount ($)</label>
+  <input id="tradeAmount" type="number"
+         min="1" max="10000" value="100">
+
+  <button onclick="demoTrade('BUY')">BUY</button>
+  <button onclick="demoTrade('SELL')">SELL</button>
+
+  <p id="tradeMessage"></p>
+
+  <h3>Practice Trading History</h3>
+  <div id="tradeHistory"></div>
+</section>
+
+<script>
+let demoBalance = 10000;
+
+function demoTrade(type) {
+  const amount = Number(
+    document.getElementById("tradeAmount").value
+  );
+  const pair = document.getElementById("tradePair").value;
+  const message = document.getElementById("tradeMessage");
+
+  if (!Number.isFinite(amount) || amount <= 0 || amount > demoBalance) {
+    message.textContent = "Enter a valid amount within your demo balance.";
+    return;
+  }
+
+  const result = (Math.random() * 2 - 1) * amount * 0.05;
+  demoBalance += result;
+
+  document.getElementById("demoBalance").textContent =
+    "$" + demoBalance.toFixed(2);
+
+  const history = document.getElementById("tradeHistory");
+  const item = document.createElement("p");
+  item.textContent =
+    type + " " + pair + " | $" + amount.toFixed(2) +
+    " | Practice result: $" + result.toFixed(2);
+  history.prepend(item);
+
+  message.textContent = "Practice trade completed.";
+}
+</script>
+ 
 </body>
 </html>
